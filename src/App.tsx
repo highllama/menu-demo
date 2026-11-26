@@ -6,6 +6,7 @@ import MenuProvider from "./providers/MenuProvider";
 import { useEffect, useRef, useState } from "react";
 import NotificationsPrompt from "./components/molecules/NotificationsPrompt";
 import { useSearchParams } from "react-router-dom";
+import useAddPwaIcon from "./hooks/useAddPwaIcon";
 
 function App() {
   const subscribed = useRef(false);
@@ -15,7 +16,7 @@ function App() {
     subDomain !== "localhost" ? subDomain : searchParams.get("s");
   const isPWA = searchParams.get("pwa") === "true";
   const [showNotifPrompt, setShowNotifPrompt] = useState(false);
-
+  useAddPwaIcon();
   const subscribeToPush = async () => {
     if (subscribed.current) return;
     subscribed.current = true;
